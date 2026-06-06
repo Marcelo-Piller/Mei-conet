@@ -1,0 +1,21 @@
+<header class="dashboard-header">
+  <div class="logo">MEI<span>Connect</span></div>
+  <div class="header-right">
+    <div class="notification-bell" onclick="toggleNotifications()">
+      🔔 <span class="badge" id="notificationCount">2</span>
+    </div>
+    <div class="user-profile" onclick="showUserMenu()">Matheus Moraes</div>
+    <div class="notification-dropdown" id="notificationDropdown">
+      <div class="notification-item unread" onclick="markAsRead(this)">
+        Novo agendamento recebido.
+      </div>
+      <div class="notification-item unread" onclick="markAsRead(this)">
+        Cliente deixou uma avaliação.
+      </div>
+      <div class="notification-item" onclick="markAsRead(this)">
+        Mensagem respondida com sucesso.
+      </div>
+      <div class="mark-all" onclick="markAllAsRead()">Marcar todas como lidas</div>
+    </div>
+  </div>
+</header>

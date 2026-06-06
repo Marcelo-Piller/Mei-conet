@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Recurse -Path \"c:\\\\Projeto\\\\mei connect\" -Force)",
+      "Bash(Select-Object FullName, PSIsContainer, Length)",
+      "Bash(ConvertTo-Csv -NoTypeInformation)",
+      "PowerShell(Get-ChildItem -Recurse -Path \"c:\\\\Projeto\\\\mei connect\" -Force | Select-Object FullName | ForEach-Object { $_.FullName })"
+    ]
+  }
+}

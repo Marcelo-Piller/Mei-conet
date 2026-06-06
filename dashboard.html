@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEI Connect — Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="dashboard-header">
+    <div class="logo">MEI<span>Connect</span></div>
+    <div class="header-right">
+      <div class="notification-bell" onclick="toggleNotifications()" aria-label="Notificações">
+        🔔 <span class="badge" id="notificationCount">2</span>
+      </div>
+      <div class="user-profile" id="userNameDisplay">...</div>
+      <div class="notification-dropdown" id="notificationDropdown">
+        <div class="notification-item unread" onclick="markAsRead(this)">
+          📅 Novo agendamento recebido.
+        </div>
+        <div class="notification-item unread" onclick="markAsRead(this)">
+          ⭐ Um cliente deixou uma avaliação.
+        </div>
+        <div class="notification-item" onclick="markAsRead(this)">
+          ✅ Mensagem respondida com sucesso.
+        </div>
+        <div class="mark-all" onclick="markAllAsRead()">Marcar todas como lidas</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== LAYOUT ===== -->
+  <div class="dashboard-container">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="dashboard-sidebar" id="sidebar">
+      <nav>
+        <ul>
+          <li><a href="dashboard.html" class="active">🏠 Dashboard</a></li>
+          <li><a href="#" onclick="showSection('perfil'); return false;">👤 Meu Perfil</a></li>
+          <li><a href="servicos.html">🛠 Serviços</a></li>
+          <li><a href="#" onclick="showSection('agenda'); return false;">📅 Agenda</a></li>
+          <li><a href="#" onclick="showSection('mensagens'); return false;">💬 Mensagens</a></li>
+          <li><a href="#" onclick="fazerLogout(); return false;" style="color:#fca5a5;">🚪 Sair</a></li>
+        </ul>
+      </nav>
+
+      <!-- Info do usuário na sidebar -->
+      <div id="sidebarUserInfo" style="padding:20px;margin-top:auto;border-top:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.8);font-size:13px;">
+        <div id="sidebarUserName" style="font-weight:600;margin-bottom:4px;color:white;"></div>
+        <div id="sidebarUserType" style="font-size:12px;opacity:0.7;"></div>
+      </div>
+    </aside>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="dashboard-main">
+
+      <!-- SEÇÃO: Dashboard (padrão) -->
+      <section id="section-dashboard">
+        <h1 id="welcomeMsg" style="font-size:28px;font-weight:700;margin-bottom:8px;color:#1e293b;">
+          Bem-vindo! 👋
+        </h1>
+        <p id="userTypeLabel" style="color:#64748b;margin-bottom:30px;font-size:15px;"></p>
+
+        <div class="dashboard-stats">
+          <div class="stat-box clientes-ativos">
+            <h3>Clientes Ativos</h3>
+            <p id="statClientes">—</p>
+          </div>
+          <div class="stat-box avaliacao">
+            <h3>Avaliação</h3>
+            <p id="statAvaliacao">—</p>
+          </div>
+          <div class="stat-box servicos-concluidos">
+            <h3>Serviços Concluídos</h3>
+            <p id="statServicos">—</p>
+          </div>
+          <div class="stat-box faturamento">
+            <h3>Faturamento</h3>
+            <p id="statFaturamento">—</p>
+          </div>
+        </div>
+
+        <section class="recent-activity">
+          <h2>Atividade Recente</h2>
+          <ul id="activityList">
+            <li>🔧 Serviço concluído — aguardando avaliação do cliente.</li>
+            <li>💬 Nova mensagem recebida na caixa de entrada.</li>
+            <li>📅 Agendamento confirmado para amanhã às 14h.</li>
+          </ul>
+        </section>
+
+        <section class="quick-actions">
+          <h2>Ações Rápidas</h2>
+          <div class="button-group">
+            <button onclick="showSection('perfil')">👤 Ver Perfil</button>
+            <button onclick="window.location.href='servicos.html'">🛠 Ver Serviços</button>
+            <button onclick="showSection('mensagens')">💬 Mensagens</button>
+            <button onclick="showSection('agenda')">📅 Agenda</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- SEÇÃO: Perfil -->
+      <section id="section-perfil" style="display:none;">
+        <h1 style="font-size:28px;font-weight:700;margin-bottom:30px;color:#1e293b;">👤 Meu Perfil</h1>
+        <div style="background:white;border-radius:12px;padding:32px;box-shadow:0 4px 12px rgba(0,0,0,0.05);border:1px solid #e2e8f0;max-width:600px;">
+          <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px;">
+            <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#4361ee,#3f37c9);display:flex;align-items:center;justify-content:center;color:white;font-size:30px;font-weight:700;" id="avatarInitial">?</div>
+            <div>
+              <div style="font-size:22px;font-weight:700;color:#1e293b;" id="profileName"></div>
+              <div style="color:#64748b;font-size:14px;" id="profileType"></div>
+            </div>
+          </div>
+          <div style="display:grid;gap:16px;">
+            <div style="display:flex;gap:12px;padding:14px;background:#f8fafc;border-radius:8px;">
+              <span style="color:#64748b;min-width:100px;font-size:14px;">E-mail</span>
+              <span id="profileEmail" style="font-weight:500;"></span>
+            </div>
+            <div id="profilePhoneRow" style="display:flex;gap:12px;padding:14px;background:#f8fafc;border-radius:8px;">
+              <span style="color:#64748b;min-width:100px;font-size:14px;">Telefone</span>
+              <span id="profilePhone" style="font-weight:500;"></span>
+            </div>
+            <div id="profileCNPJRow" style="display:flex;gap:12px;padding:14px;background:#f8fafc;border-radius:8px;">
+              <span style="color:#64748b;min-width:100px;font-size:14px;">CNPJ</span>
+              <span id="profileCNPJ" style="font-weight:500;"></span>
+            </div>
+            <div id="profileCategoryRow" style="display:flex;gap:12px;padding:14px;background:#f8fafc;border-radius:8px;">
+              <span style="color:#64748b;min-width:100px;font-size:14px;">Categoria</span>
+              <span id="profileCategory" style="font-weight:500;"></span>
+            </div>
+            <div id="profileCEPRow" style="display:flex;gap:12px;padding:14px;background:#f8fafc;border-radius:8px;">
+              <span style="color:#64748b;min-width:100px;font-size:14px;">CEP</span>
+              <span id="profileCEP" style="font-weight:500;"></span>
+            </div>
+            <div style="display:flex;gap:12px;padding:14px;background:#f8fafc;border-radius:8px;">
+              <span style="color:#64748b;min-width:100px;font-size:14px;">Membro desde</span>
+              <span id="profileDate" style="font-weight:500;"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: Mensagens -->
+      <section id="section-mensagens" style="display:none;">
+        <h1 style="font-size:28px;font-weight:700;margin-bottom:30px;color:#1e293b;">💬 Mensagens</h1>
+        <div style="background:white;border-radius:12px;padding:32px;box-shadow:0 4px 12px rgba(0,0,0,0.05);border:1px solid #e2e8f0;text-align:center;color:#64748b;">
+          <div style="font-size:48px;margin-bottom:16px;">💬</div>
+          <p style="font-size:16px;">Nenhuma mensagem ainda.</p>
+          <p style="font-size:14px;margin-top:8px;">Quando clientes entrarem em contato, as mensagens aparecerão aqui.</p>
+        </div>
+      </section>
+
+      <!-- SEÇÃO: Agenda -->
+      <section id="section-agenda" style="display:none;">
+        <h1 style="font-size:28px;font-weight:700;margin-bottom:30px;color:#1e293b;">📅 Agenda</h1>
+        <div style="background:white;border-radius:12px;padding:32px;box-shadow:0 4px 12px rgba(0,0,0,0.05);border:1px solid #e2e8f0;text-align:center;color:#64748b;">
+          <div style="font-size:48px;margin-bottom:16px;">📅</div>
+          <p style="font-size:16px;">Sua agenda está vazia.</p>
+          <p style="font-size:14px;margin-top:8px;">Agendamentos confirmados por clientes aparecerão aqui.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="auth.js"></script>
+  <script src="dashboard.js"></script>
+  <script>
+    // Proteção de rota — redireciona se não estiver logado
+    if (!requireAuth()) { throw new Error('redirect'); }
+
+    const user = DB.getCurrentUser();
+
+    // Clientes não pertencem ao dashboard de MEI
+    if (user.type === 'cliente') {
+      window.location.replace('mercado.html');
+      throw new Error('redirect');
+    }
+
+    // ===== Preenche dados do usuário =====
+    const firstName = user.name.split(' ')[0];
+    document.getElementById('userNameDisplay').textContent = firstName;
+    document.getElementById('welcomeMsg').innerHTML = `Bem-vindo, ${firstName}! 👋`;
+    document.getElementById('sidebarUserName').textContent = user.name;
+    document.getElementById('sidebarUserType').textContent =
+      user.type === 'mei' ? '⚙️ Profissional MEI' : '🙋 Cliente';
+
+    const typeLabel = user.type === 'mei'
+      ? `Categoria: ${user.category || 'Não informada'}`
+      : 'Conta de cliente';
+    document.getElementById('userTypeLabel').textContent = typeLabel;
+
+    // ===== Estatísticas (demonstrativas) =====
+    if (user.type === 'mei') {
+      document.getElementById('statClientes').textContent = '26';
+      document.getElementById('statAvaliacao').textContent = '⭐ 4.8';
+      document.getElementById('statServicos').textContent = '128';
+      document.getElementById('statFaturamento').textContent = 'R$ 12.450';
+    } else {
+      document.getElementById('statClientes').textContent = '—';
+      document.getElementById('statAvaliacao').textContent = '—';
+      document.getElementById('statServicos').textContent = '3';
+      document.getElementById('statFaturamento').textContent = 'R$ 850';
+    }
+
+    // ===== Perfil =====
+    document.getElementById('profileName').textContent = user.name;
+    document.getElementById('avatarInitial').textContent = user.name.charAt(0).toUpperCase();
+    document.getElementById('profileType').textContent =
+      user.type === 'mei' ? '⚙️ Profissional MEI' : '🙋 Cliente';
+    document.getElementById('profileEmail').textContent = user.email;
+    document.getElementById('profileDate').textContent =
+      new Date(user.createdAt).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+    // Campos condicionais
+    if (user.phone) {
+      document.getElementById('profilePhone').textContent = user.phone;
+    } else {
+      document.getElementById('profilePhoneRow').style.display = 'none';
+    }
+    if (user.cnpj) {
+      document.getElementById('profileCNPJ').textContent = user.cnpj;
+    } else {
+      document.getElementById('profileCNPJRow').style.display = 'none';
+    }
+    if (user.category) {
+      document.getElementById('profileCategory').textContent = user.category;
+    } else {
+      document.getElementById('profileCategoryRow').style.display = 'none';
+    }
+    if (user.cep) {
+      document.getElementById('profileCEP').textContent = user.cep;
+    } else {
+      document.getElementById('profileCEPRow').style.display = 'none';
+    }
+
+    // ===== Navegação entre seções =====
+    const sections = ['dashboard', 'perfil', 'mensagens', 'agenda'];
+
+    function showSection(name) {
+      sections.forEach(s => {
+        document.getElementById(`section-${s}`).style.display = s === name ? 'block' : 'none';
+      });
+      // Atualiza link ativo na sidebar
+      document.querySelectorAll('.dashboard-sidebar a').forEach(a => a.classList.remove('active'));
+    }
+
+    // ===== Logout =====
+    function fazerLogout() {
+      DB.logout();
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro MEI — MEI Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav role="navigation" aria-label="Navegação principal">
+        <div class="logo">
+          <a href="index.html" aria-label="MEI Connect - Página inicial">MEI<span>Connect</span></a>
+        </div>
+        <div class="nav-links">
+          <a href="recursos.html">Recursos</a>
+          <a href="como-funciona.html">Como Funciona</a>
+          <a href="login.html">Entrar</a>
+          <a href="suporte.html">Suporte</a>
+        </div>
+        <button class="mobile-menu-toggle" aria-label="Abrir menu" aria-expanded="false" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container auth-section">
+    <div class="auth-container">
+      <div class="auth-card" style="max-width:520px; margin:0 auto;">
+        <h1>Cadastro como MEI</h1>
+        <p class="auth-subtitle">Crie sua conta e comece a oferecer seus serviços</p>
+
+        <div id="cadastroMessage" class="message" style="display:none;" role="alert" aria-live="polite"></div>
+
+        <form class="auth-form" onsubmit="return cadastrarMEI(event)" novalidate>
+
+          <div class="form-group">
+            <label for="nome" class="sr-only">Nome Completo</label>
+            <input type="text" id="nome" placeholder="Nome Completo" required autocomplete="name" />
+            <span class="error-message" id="nome-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="sr-only">E-mail</label>
+            <input type="email" id="email" placeholder="E-mail" required autocomplete="email" />
+            <span class="error-message" id="email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="cnpj" class="sr-only">CNPJ</label>
+            <input type="text" id="cnpj" placeholder="CNPJ (00.000.000/0001-00)" required maxlength="18" oninput="mascaraCNPJ(this)" />
+            <span class="error-message" id="cnpj-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="categoria" class="sr-only">Categoria de Serviço</label>
+            <select id="categoria" required style="width:100%;padding:14px 16px;border:2px solid #e5e7eb;border-radius:8px;font-size:16px;background-color:white;color:#212529;transition:border-color 0.3s;">
+              <option value="" disabled selected>Selecione a Categoria</option>
+              <option value="Serviços Domésticos">Serviços Domésticos</option>
+              <option value="Construção Civil">Construção Civil</option>
+              <option value="Tecnologia">Tecnologia</option>
+              <option value="Beleza e Estética">Beleza e Estética</option>
+              <option value="Alimentação">Alimentação</option>
+              <option value="Educação">Educação</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Saúde e Bem-estar">Saúde e Bem-estar</option>
+              <option value="Outros">Outros</option>
+            </select>
+            <span class="error-message" id="categoria-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="senha" class="sr-only">Senha</label>
+            <div class="password-input-container">
+              <input type="password" id="senha" placeholder="Senha (mínimo 6 caracteres)" required minlength="6" autocomplete="new-password" />
+              <button type="button" class="password-toggle" onclick="togglePassword('senha', this)" aria-label="Mostrar senha" tabindex="-1">👁️</button>
+            </div>
+            <span class="error-message" id="senha-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmar" class="sr-only">Confirmar Senha</label>
+            <div class="password-input-container">
+              <input type="password" id="confirmar" placeholder="Confirmar Senha" required autocomplete="new-password" />
+              <button type="button" class="password-toggle" onclick="togglePassword('confirmar', this)" aria-label="Mostrar senha" tabindex="-1">👁️</button>
+            </div>
+            <span class="error-message" id="confirmar-error"></span>
+          </div>
+
+          <div class="form-group" style="display:flex;align-items:flex-start;gap:10px;">
+            <input type="checkbox" id="termos" style="width:auto;margin-top:3px;flex-shrink:0;" required />
+            <label for="termos" style="font-size:14px;color:#666;cursor:pointer;">
+              Concordo com os <a href="termos.html" style="color:#4361ee;">Termos de Uso</a> e a
+              <a href="privacidade.html" style="color:#4361ee;">Política de Privacidade</a>
+            </label>
+          </div>
+          <span class="error-message" id="termos-error"></span>
+
+          <button type="submit" class="btn btn-primary" id="cadastroBtn">
+            <span class="btn-text">Criar Conta MEI</span>
+            <span class="btn-loader" style="display:none;">Criando conta...</span>
+          </button>
+        </form>
+
+        <div class="auth-footer" style="margin-top:20px;">
+          <p>Já tem uma conta? <a href="login.html">Entrar</a></p>
+          <p style="margin-top:8px;">Quer se cadastrar como cliente? <a href="cadastro-cliente.html">Clique aqui</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <div class="footer-logo">MEI<span>Connect</span></div>
+          <p>Conectando profissionais MEI e clientes de forma simples, rápida e segura.</p>
+        </div>
+        <nav class="footer-links">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacidade.html">Política de Privacidade</a></li>
+            <li><a href="termos.html">Termos de Uso</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="copyright"><p>&copy; 2025 MEI Connect. Todos os direitos reservados.</p></div>
+    </div>
+  </footer>
+
+  <script src="db.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    redirectIfAuth();
+
+    async function cadastrarMEI(event) {
+      event.preventDefault();
+      clearErrors();
+
+      const nome      = document.getElementById('nome').value.trim();
+      const email     = document.getElementById('email').value.trim();
+      const cnpj      = document.getElementById('cnpj').value.trim();
+      const categoria = document.getElementById('categoria').value;
+      const senha     = document.getElementById('senha').value;
+      const confirmar = document.getElementById('confirmar').value;
+      const termos    = document.getElementById('termos').checked;
+
+      let valid = true;
+
+      if (!nome || nome.length < 3) {
+        showError('nome-error', 'Informe seu nome completo');
+        valid = false;
+      }
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError('email-error', 'Informe um e-mail válido');
+        valid = false;
+      }
+
+      const cnpjNumeros = cnpj.replace(/\D/g, '');
+      if (cnpjNumeros.length !== 14) {
+        showError('cnpj-error', 'CNPJ deve ter 14 dígitos');
+        valid = false;
+      }
+
+      if (!categoria) {
+        showError('categoria-error', 'Selecione uma categoria');
+        valid = false;
+      }
+
+      if (!senha || senha.length < 6) {
+        showError('senha-error', 'Senha deve ter pelo menos 6 caracteres');
+        valid = false;
+      }
+
+      if (senha !== confirmar) {
+        showError('confirmar-error', 'As senhas não coincidem');
+        valid = false;
+      }
+
+      if (!termos) {
+        showError('termos-error', 'Você precisa aceitar os termos para continuar');
+        valid = false;
+      }
+
+      if (!valid) return false;
+
+      setLoading(true);
+
+      try {
+        const result = await DB.register({
+          name: nome,
+          email,
+          password: senha,
+          type: 'mei',
+          cnpj,
+          category: categoria,
+        });
+
+        if (result.ok) {
+          await DB.login(email, senha);
+          showMessage('Conta criada com sucesso! Redirecionando...', 'success');
+          setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+        } else {
+          showMessage(result.error, 'error');
+          setLoading(false);
+        }
+      } catch {
+        showMessage('Erro de conexão. Verifique sua conexão e tente novamente.', 'error');
+        setLoading(false);
+      }
+
+      return false;
+    }
+
+    function mascaraCNPJ(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 14);
+      v = v.replace(/^(\d{2})(\d)/, '$1.$2');
+      v = v.replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3');
+      v = v.replace(/\.(\d{3})(\d)/, '.$1/$2');
+      v = v.replace(/(\d{4})(\d)/, '$1-$2');
+      input.value = v;
+    }
+
+    function togglePassword(id, btn) {
+      const input = document.getElementById(id);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+        btn.setAttribute('aria-label', 'Ocultar senha');
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+        btn.setAttribute('aria-label', 'Mostrar senha');
+      }
+    }
+
+    function toggleMobileMenu() {
+      const nav = document.querySelector('nav');
+      const toggle = document.querySelector('.mobile-menu-toggle');
+      nav.classList.toggle('mobile-menu-open');
+      toggle.setAttribute('aria-expanded', nav.classList.contains('mobile-menu-open'));
+    }
+
+    function showError(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    function clearErrors() {
+      document.querySelectorAll('.error-message').forEach(el => {
+        el.textContent = '';
+        el.style.display = 'none';
+      });
+      document.getElementById('cadastroMessage').style.display = 'none';
+    }
+
+    function showMessage(text, type) {
+      const el = document.getElementById('cadastroMessage');
+      el.textContent = text;
+      el.className = `message ${type}`;
+      el.style.display = 'block';
+    }
+
+    function setLoading(on) {
+      const btn = document.getElementById('cadastroBtn');
+      btn.querySelector('.btn-text').style.display = on ? 'none' : 'inline';
+      btn.querySelector('.btn-loader').style.display = on ? 'inline' : 'none';
+      btn.disabled = on;
+    }
+  </script>
+</body>
+</html>

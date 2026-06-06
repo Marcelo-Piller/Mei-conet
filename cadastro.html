@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criar Conta — MEI Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav role="navigation" aria-label="Navegação principal">
+        <div class="logo">
+          <a href="index.html">MEI<span>Connect</span></a>
+        </div>
+        <div class="nav-links">
+          <a href="recursos.html">Recursos</a>
+          <a href="como-funciona.html">Como Funciona</a>
+          <a href="login.html">Entrar</a>
+          <a href="suporte.html">Suporte</a>
+        </div>
+        <button class="mobile-menu-toggle" aria-label="Abrir menu" aria-expanded="false" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="choice-section">
+    <div class="container">
+      <div class="choice-header">
+        <h1>Como você quer usar o MEI Connect?</h1>
+        <p>Escolha o tipo de conta que melhor se encaixa no seu perfil</p>
+      </div>
+
+      <div class="choice-cards">
+        <a href="cadastro-mei.html" class="choice-card" style="text-decoration:none;color:inherit;">
+          <div class="choice-card-icon mei">⚙️</div>
+          <h2>Sou MEI</h2>
+          <p>Sou Microempreendedor Individual e quero divulgar meus serviços e encontrar clientes.</p>
+          <ul>
+            <li>Perfil profissional completo</li>
+            <li>Receba solicitações de clientes</li>
+            <li>Dashboard de faturamento</li>
+            <li>Sistema de avaliações</li>
+          </ul>
+          <span class="btn btn-primary" style="width:100%;text-align:center;">Criar conta MEI</span>
+        </a>
+
+        <a href="cadastro-cliente.html" class="choice-card" style="text-decoration:none;color:inherit;">
+          <div class="choice-card-icon cliente">🙋</div>
+          <h2>Sou Cliente</h2>
+          <p>Preciso encontrar profissionais MEI qualificados para realizar serviços para mim.</p>
+          <ul>
+            <li>Acesso a +5.000 profissionais</li>
+            <li>Avaliações e histórico real</li>
+            <li>Comunicação direta</li>
+            <li>Agendamento facilitado</li>
+          </ul>
+          <span class="btn btn-outline" style="width:100%;text-align:center;">Criar conta Cliente</span>
+        </a>
+      </div>
+
+      <p style="text-align:center;margin-top:32px;font-size:14px;color:#64748b;">
+        Já tem uma conta? <a href="login.html" style="color:#4361ee;font-weight:600;">Fazer login</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content" style="grid-template-columns:1fr 1fr 1fr;">
+        <div>
+          <div class="footer-logo">MEI<span>Connect</span></div>
+          <p>Conectando MEIs e clientes de forma simples e segura.</p>
+        </div>
+        <nav class="footer-links">
+          <h4>Plataforma</h4>
+          <ul>
+            <li><a href="recursos.html">Recursos</a></li>
+            <li><a href="planos.html">Planos</a></li>
+            <li><a href="suporte.html">Suporte</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-links">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacidade.html">Privacidade</a></li>
+            <li><a href="termos.html">Termos de Uso</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 MEI Connect. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="db.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    redirectIfAuth();
+
+    function toggleMobileMenu() {
+      const nav = document.querySelector('nav');
+      const toggle = document.querySelector('.mobile-menu-toggle');
+      nav.classList.toggle('mobile-menu-open');
+      toggle.setAttribute('aria-expanded', nav.classList.contains('mobile-menu-open'));
+    }
+  </script>
+</body>
+</html>

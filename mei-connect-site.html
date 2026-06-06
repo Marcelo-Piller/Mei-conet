@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEI Connect - Conectando MEIs e Clientes</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4ade80;
+            --warning: #fbbf24;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f8ff;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+        
+        .hero-img {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-img img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+        
+        h1 span {
+            color: var(--primary);
+        }
+        
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 36px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 18px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* How it Works */
+        .how-it-works {
+            padding: 80px 0;
+            background-color: #f5f8ff;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            position: relative;
+        }
+        
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 200px;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .step h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .step p {
+            color: #666;
+            font-size: 15px;
+        }
+        
+        /* Authentication Section */
+        .auth-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .auth-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        
+        .auth-card {
+            flex: 1;
+            padding: 40px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .auth-card h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .auth-form input,
+        .auth-form select {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            background-color: white;
+        }
+        
+        .auth-form button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        /* Chatbot */
+        .chatbot-section {
+            padding: 80px 0;
+            background-color: #f5f8ff;
+        }
+        
+        .chatbot-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .chatbot-content {
+            flex: 1;
+        }
+        
+        .chatbot-demo {
+            flex: 1;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chat-messages {
+            padding: 20px;
+            height: 300px;
+            overflow-y: auto;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            max-width: 80%;
+        }
+        
+        .bot-message {
+            background-color: #f1f1f1;
+            padding: 10px 15px;
+            border-radius: 15px 15px 15px 0;
+        }
+        
+        .user-message {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 15px 15px 0 15px;
+            margin-left: auto;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+        
+        .chat-input button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .footer-links h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+            
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .steps::before {
+                display: none;
+            }
+            
+            .step {
+                margin-bottom: 40px;
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .auth-container {
+                flex-direction: column;
+            }
+            
+            .chatbot-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 36px;
+            }
+            
+            .btn-group {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">MEI<span>Connect</span></div>
+                <div class="nav-links">
+                    <a href="recursos.html">Recursos</a>
+                    <a href="como-funciona.html">Como Funciona</a>
+                    <a href="cadastro.html">Cadastro</a>
+                    <a href="suporte.html">Suporte</a>
+                </div>
+                <div>
+                    <a href="login.html" class="btn btn-outline">Entrar</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Conectando <span>MEIs</span> e Clientes de forma simples</h1>
+                <p>O MEI Connect é a plataforma que conecta Microempreendedores Individuais com clientes em potencial. Ofereça seus serviços ou encontre profissionais qualificados para suas necessidades.</p>
+                <div class="btn-group">
+                    <a href="cadastro.html" class="btn btn-primary">Começar Agora</a>
+                    <a href="como-funciona.html" class="btn btn-outline">Saiba Mais</a>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="imagens/img.png" alt="MEI Connect App">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Recursos do MEI Connect</h2>
+                <p>Descubra como nossa plataforma facilita a conexão entre MEIs e clientes</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Busca Inteligente</h3>
+                    <p>Encontre MEIs por categoria, localização ou avaliações, utilizando filtros avançados para suas necessidades específicas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Perfil Profissional</h3>
+                    <p>MEIs podem criar perfis detalhados com portfólio, serviços oferecidos e preços para atrair mais clientes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Chat Integrado</h3>
+                    <p>Comunicação direta entre clientes e prestadores de serviço, facilitando orçamentos e negociações.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Avaliações</h3>
+                    <p>Sistema de avaliações e comentários para garantir qualidade e confiança nos serviços oferecidos.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Agendamento</h3>
+                    <p>Organize sua agenda e permita que clientes marquem horários disponíveis diretamente pelo aplicativo.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Chatbot Assistente</h3>
+                    <p>Suporte 24 horas via chatbot para ajudar em dúvidas, recomendações e problemas técnicos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How it Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>Como o MEI Connect Funciona</h2>
+                <p>Siga estes passos simples para começar a usar nossa plataforma</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Cadastre-se</h3>
+                    <p>Crie sua conta como MEI ou cliente em poucos minutos</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Complete seu Perfil</h3>
+                    <p>Adicione informações sobre seus serviços ou necessidades</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Conecte-se</h3>
+                    <p>Encontre clientes ou serviços através da nossa busca inteligente</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Negocie</h3>
+                    <p>Use o chat para negociar valores, prazos e detalhes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Authentication -->
+    <section class="auth-section" id="auth">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comece Agora</h2>
+                <p>Cadastre-se como MEI ou cliente para acessar todos os recursos</p>
+            </div>
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2>Sou MEI</h2>
+                    <form class="auth-form" action="cadastro-mei.html" method="get">
+                        <input type="text" placeholder="Nome Completo" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="text" placeholder="CNPJ" required>
+                        <select required>
+                            <option disabled selected>Selecione a Categoria</option>
+                            <option>Serviços Domésticos</option>
+                            <option>Construção Civil</option>
+                            <option>Tecnologia</option>
+                            <option>Beleza e Estética</option>
+                            <option>Alimentação</option>
+                            <option>Educação</option>
+                            <option>Outros</option>
+                        </select>
+                        <input type="password" placeholder="Senha" required>
+                        <input type="password" placeholder="Confirmar Senha" required>
+                        <button type="submit" class="btn btn-primary">Cadastrar como MEI</button>
+                    </form>
+                </div>
+                
+                <div class="auth-card">
+                    <h2>Sou Cliente</h2>
+                    <form class="auth-form" action="cadastro-cliente.html" method="get">
+                        <input type="text" placeholder="Nome Completo" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="tel" placeholder="Telefone" required>
+                        <input type="text" placeholder="CEP" required>
+                        <input type="password" placeholder="Senha" required>
+                        <input type="password" placeholder="Confirmar Senha" required>
+                        <button type="submit" class="btn btn-primary">Cadastrar como Cliente</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Chatbot -->
+    <section class="chatbot-section" id="chatbot">
+        <div class="container">
+            <div class="chatbot-container">
+                <div class="chatbot-content">
+                    <div class="section-header" style="text-align: left;">
+                        <h2>Assistente Virtual</h2>
+                        <p>Nosso chatbot está disponível 24/7 para ajudar com dúvidas, recomendações e solução de problemas</p>
+                        <br>
+                        <ul style="list-style-type: disc; padding-left: 20px;">
+                            <li>Obtenha recomendações de MEIs baseadas nas suas necessidades</li>
+                            <li>Esclareça dúvidas sobre o aplicativo</li>
+                            <li>Receba suporte técnico instantâneo</li>
+                            <li>Aprenda a usar todos os recursos da plataforma</li>
+                        </ul>
+                        <br>
+                        <a href="suporte.html" class="btn btn-primary">Experimente o Chatbot</a>
+                    </div>
+                </div>
+                <div class="chatbot-demo">
+                    <div class="chat-header">
+                        <div>🤖 MEI Connect Assistant</div>
+                    </div>
+                    <div class="chat-messages">
+                        <div class="message">
+                            <div class="bot-message">Olá! Sou o assistente do MEI Connect. Como posso ajudar você hoje?</div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Digite sua mensagem...">
+                        <button>➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">MEI<span>Connect</span></div>
+                    <p>Conectando profissionais MEI e clientes de forma simples, rápida e segura em todo o Brasil.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="recursos.html">Recursos</a></li>
+                        <li><a href="como-funciona.html">Como Funciona</a></li>
+                        <li><a href="cadastro.html">Cadastro</a></li>
+                        <li><a href="suporte.html">Suporte</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">  
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="cadastro-mei.html">Para MEIs</a></li>
+                        <li><a href="cadastro-cliente.html">Para Clientes</a></li>
+                        <li><a href="planos.html">Planos Premium</a></li>
+                        <li><a href="parcerias.html">Parcerias</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><a href="fale-conosco.html">Fale Conosco</a></li>
+                        <li><a href="suporte.html">Suporte</a></li>
+                        <li><a href="privacidade.html">Política de Privacidade</a></li>
+                        <li><a href="termos.html">Termos de Uso</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MEI Connect. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Chatbot simulado
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.querySelector('.chat-input input');
+            const chatButton = document.querySelector('.chat-input button');
+            const chatMessages = document.querySelector('.chat-messages');
+
+            const botResponses = [
+                "Posso ajudar com isso! Que tipo de serviço você está procurando?",
+                "Entendi! Você gostaria de ver os MEIs mais bem avaliados nessa categoria?",
+                "Ótimo! Estou encontrando as melhores opções para você. Qual sua região?",
+                "Encontrei vários profissionais disponíveis. Gostaria de filtrar por preço ou avaliação?",
+                "Tenho algumas recomendações prontas! Você prefere entrar em contato direto ou agendar um horário?"
+            ];
+
+            function addMessage(text, isUser) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message';
+                const messageContent = document.createElement('div');
+                messageContent.className = isUser ? 'user-message' : 'bot-message';
+                messageContent.textContent = text;
+                messageDiv.appendChild(messageContent);
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function botReply() {
+                setTimeout(() => {
+                    const randomResponse = botResponses[Math.floor(Math.random() * botResponses.length)];
+                    addMessage(randomResponse, false);
+                }, 1000);
+            }
+
+            chatButton.addEventListener('click', function() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    addMessage(message, true);
+                    chatInput.value = '';
+                    botReply();
+                }
+            });
+
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const message = chatInput.value.trim();
+                    if (message) {
+                        addMessage(message, true);
+                        chatInput.value = '';
+                        botReply();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Matheus</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="dashboard-main">
+        <h1>Bem-vindo, Matheus! 👋</h1>
+
+        <section class="dashboard-stats">
+            <div class="stat-box">
+                <h3>Serviços Concluídos</h3>
+                <p>128</p>
+            </div>
+            <div class="stat-box">
+                <h3>Faturamento</h3>
+                <p>R$ 12.450,00</p>
+            </div>
+            <div class="stat-box">
+                <h3>Avaliação</h3>
+                <p>⭐ 4.8</p>
+            </div>
+            <div class="stat-box">
+                <h3>Clientes Ativos</h3>
+                <p>26</p>
+            </div>
+        </section>
+
+        <section class="recent-activity">
+            <h2>Atividade Recente</h2>
+            <ul>
+                <li>🔧 Serviço de elétrica finalizado para cliente Ana.</li>
+                <li>💬 Nova mensagem de Pedro.</li>
+                <li>📅 Agendamento confirmado para amanhã às 14h.</li>
+            </ul>
+        </section>
+
+        <section class="quick-actions">
+            <h2>Ações Rápidas</h2>
+            <button onclick="openModal('novoServico')">+ Novo Serviço</button>
+            <button onclick="openModal('mensagens')">📨 Responder Mensagens</button>
+            <button onclick="openModal('agenda')">📆 Ver Agenda</button>
+        </section>
+    </main>
+
+    <!-- Modal Novo Serviço -->
+    <div id="novoServico" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('novoServico')">&times;</span>
+            <h2>🔧 Novo Serviço</h2>
+            <div class="form-group">
+                <label for="cliente">Cliente:</label>
+                <input type="text" id="cliente" placeholder="Nome do cliente">
+            </div>
+            <div class="form-group">
+                <label for="servico">Tipo de Serviço:</label>
+                <select id="servico">
+                    <option>Elétrica</option>
+                    <option>Encanamento</option>
+                    <option>Pintura</option>
+                    <option>Marcenaria</option>
+                    <option>Jardinagem</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="endereco">Endereço:</label>
+                <input type="text" id="endereco" placeholder="Endereço do serviço">
+            </div>
+            <div class="form-group">
+                <label for="data">Data:</label>
+                <input type="date" id="data">
+            </div>
+            <div class="form-group">
+                <label for="hora">Horário:</label>
+                <input type="time" id="hora">
+            </div>
+            <div class="form-group">
+                <label for="descricao">Descrição:</label>
+                <textarea id="descricao" rows="3" placeholder="Descreva o serviço a ser realizado"></textarea>
+            </div>
+            <button onclick="salvarServico()">💾 Salvar Serviço</button>
+        </div>
+    </div>
+
+    <!-- Modal Mensagens -->
+    <div id="mensagens" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('mensagens')">&times;</span>
+            <h2>📨 Mensagens</h2>
+            
+            <div class="message-item">
+                <div class="message-header">Pedro Silva - Há 2 horas</div>
+                <p>"Olá Matheus! Preciso de um orçamento para instalação de chuveiro elétrico. Você pode vir amanhã?"</p>
+                <button onclick="responderMensagem('Pedro')">Responder</button>
+            </div>
+            
+            <div class="message-item">
+                <div class="message-header">Maria Santos - Há 5 horas</div>
+                <p>"O serviço ficou perfeito! Muito obrigada. Vou indicar você para meus vizinhos."</p>
+                <button onclick="responderMensagem('Maria')">Responder</button>
+            </div>
+            
+            <div class="message-item">
+                <div class="message-header">João Costa - Ontem</div>
+                <p>"Matheus, o vazamento voltou. Você pode dar uma olhada quando tiver tempo?"</p>
+                <button onclick="responderMensagem('João')">Responder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Agenda -->
+    <div id="agenda" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('agenda')">&times;</span>
+            <h2>📆 Sua Agenda</h2>
+            
+            <h3>Hoje - 27 de Maio</h3>
+            <div class="agenda-item">
+                <div class="agenda-time">14:00</div>
+                <div class="agenda-client">Cliente: Ana Rodrigues</div>
+                <div class="agenda-service">Serviço: Instalação de tomadas</div>
+            </div>
+            
+            <div class="agenda-item">
+                <div class="agenda-time">16:30</div>
+                <div class="agenda-client">Cliente: Carlos Mendes</div>
+                <div class="agenda-service">Serviço: Reparo em torneira</div>
+            </div>
+            
+            <h3>Amanhã - 28 de Maio</h3>
+            <div class="agenda-item">
+                <div class="agenda-time">09:00</div>
+                <div class="agenda-client">Cliente: Fernanda Lima</div>
+                <div class="agenda-service">Serviço: Troca de disjuntor</div>
+            </div>
+            
+            <div class="agenda-item">
+                <div class="agenda-time">15:00</div>
+                <div class="agenda-client">Cliente: Roberto Silva</div>
+                <div class="agenda-service">Serviço: Instalação de ventilador</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
